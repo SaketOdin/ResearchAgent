@@ -1,0 +1,12 @@
+crewai
+langchain-community
+duckduckgo-search
+python-dotenv
+promptflow
+promptflow-tools
+crewai[tools]
+youtube-transcript-api
+markdown-pdf
+python-pptx
+streamlit
+langchain-google-genai

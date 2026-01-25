@@ -1,0 +1,19 @@
+$schema: https://azuremlschemas.azureedge.net/promptflow/latest/Flow.schema.json
+environment:
+  python_requirements_txt: requirements.txt
+inputs:
+  topic:
+    type: string
+    default: "The future of quantum computing"
+outputs:
+  final_report:
+    type: string
+    reference: ${research_node.output}
+nodes:
+- name: research_node
+  type: python
+  source:
+    type: code
+    path: wrapper.py
+  inputs:
+    topic: ${inputs.topic}
