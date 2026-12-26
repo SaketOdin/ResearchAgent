@@ -1,10 +1,10 @@
 from crewai import Agent, Task, Crew, Process, LLM
-from crewai_tools import FileReadTool
 from tools_custom import YouTubeTool, DuckDuckGoSearchTool
 
 # Define tools
+# No file access here: web pages and transcripts are untrusted, and a page could tell the agent to
+# read local files such as .env and put them in the report.
 search_tool = DuckDuckGoSearchTool()
-file_tool = FileReadTool()
 youtube_tool = YouTubeTool()
 
 # Define LLM
@@ -119,7 +119,7 @@ class ResearchCrew:
             backstory=config["researcher"]["backstory"],
             verbose=True,
             allow_delegation=False,
-            tools=[search_tool, file_tool, youtube_tool], # Added new tools
+            tools=[search_tool, youtube_tool],
             llm=self.llm
         )
 

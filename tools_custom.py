@@ -19,8 +19,8 @@ class YouTubeTool(BaseTool):
 
     def _run(self, video_id: str) -> str:
         try:
-            transcript_list = YouTubeTranscriptApi.get_transcript(video_id)
-            transcript_text = " ".join([item['text'] for item in transcript_list])
+            transcript = YouTubeTranscriptApi().fetch(video_id)
+            transcript_text = " ".join(snippet.text for snippet in transcript)
             return transcript_text[:4000] # Limit to 4000 chars to avoid token limits
         except Exception as e:
             return f"Error fetching transcript: {str(e)}"

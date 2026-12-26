@@ -5,7 +5,7 @@ python-dotenv
 promptflow
 promptflow-tools
 crewai[tools]
-youtube-transcript-api
+youtube-transcript-api>=1.0
 markdown-pdf
 python-pptx
 streamlit
